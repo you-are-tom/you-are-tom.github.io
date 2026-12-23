@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok sign-in — You Are Tom</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/avatar.png" alt="Tom"><span>You Are Tom</span></a>
+</header>
+<div class="card">
+  <h1>TikTok sign-in</h1>
+  <p id="msg">This page is used only by the channel owner to connect the You Are Tom Publisher tool to the channel's own TikTok account. Nothing is stored or sent anywhere from this page.</p>
+  <div id="box" style="display:none">
+    <p><b>Authorization code</b> (copy it into the tool on your computer):</p>
+    <textarea id="code" readonly style="width:100%;height:110px;font-size:15px;border:3px solid #121214;border-radius:12px;padding:10px"></textarea>
+    <p><button id="copy" style="font-family:'Permanent Marker',cursive;font-size:20px;background:#ffd23f;border:4px solid #121214;border-radius:14px;padding:8px 22px;cursor:pointer">Copy</button></p>
+  </div>
+</div>
+<footer><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div></footer>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+const code = p.get('code'), err = p.get('error');
+if (code) {
+  document.getElementById('box').style.display = 'block';
+  document.getElementById('code').value = code + (p.get('state') ? '\nstate=' + p.get('state') : '');
+  document.getElementById('copy').onclick = () => {
+    navigator.clipboard.writeText(code).then(() => { document.getElementById('copy').textContent = 'Copied!'; });
+  };
+} else if (err) {
+  document.getElementById('msg').textContent = 'TikTok returned an error: ' + err + ' ' + (p.get('error_description') || '');
+}
+</script>
+</body>
+</html>
